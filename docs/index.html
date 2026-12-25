@@ -22,12 +22,12 @@
 <div class="legend"><b id="scenario"></b><span>Each tile = 25 keys &nbsp; · &nbsp; Brighter = more moved</span></div>
 <section id="cards" aria-label="Strategy comparison"></section>
 <section class="inspector">
-<label>Trace a key <input id="query" value="order/42" maxlength="80" spellcheck="false"></label>
+<label>Trace an order ID <input id="query" type="number" min="0" max="9999" value="42"></label>
 <div id="routes" aria-live="polite"></div>
 </section>
 <details><summary>How to read this experiment</summary>
-<p>The lower bars show keys per server after the change. Peak compares the busiest server to the mean. 1.20× means 20% above average. The tiles run left to right, then down, starting at order/0. The key inspector also accepts custom IDs.</p>
+<p>The lower bars show keys per server after the change. Peak compares the busiest server to the mean. 1.20× means 20% above average. The tiles run left to right, then down, starting at order/0. Enter 0–9999 to trace a key, or run the Java CLI for custom IDs.</p>
 <p>Try one ring point per server, then 256. More points usually even out the load but cost memory. Modulo uses sorted server IDs. Rendezvous scores every candidate. Only the ring uses the points setting.</p>
 <p>This model counts changes of primary owner. It assumes equal-sized keys, one copy and equal server capacity. It does not model network traffic, recovery from replicas or request frequency.</p></details>
-<footer>Built by <a href="https://github.com/rsreehari18">Sree Harikumar R</a> · Deterministic simulation · Runs locally in your browser</footer>
+<footer>Built by <a href="https://github.com/rsreehari18">Sree Harikumar R</a> · Java simulation · Interactive snapshot</footer>
 </main></body></html>

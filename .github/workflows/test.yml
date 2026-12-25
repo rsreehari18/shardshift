@@ -7,13 +7,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-java@v4
         with:
-          node-version: '22'
-      - run: node --test test.mjs
+          distribution: temurin
+          java-version: '21'
+      - name: Test placement and reproduce every published assignment
+        run: |
+          javac --release 17 Placement.java PlacementTest.java ShardShift.java
+          java PlacementTest
+          java ShardShift --export
+          git diff --exit-code -- docs/owners.bin
       - name: Check the rendered demo in Chrome
         run: |
           python3 -m http.server 8079 --directory docs --bind 127.0.0.1 &
           sleep 1
-          google-chrome --headless --no-sandbox --dump-dom http://127.0.0.1:8079 > "$RUNNER_TEMP/demo.html"
+          google-chrome --headless --no-sandbox --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8079 > "$RUNNER_TEMP/demo.html"
           grep -q 'data-rendered="3"' "$RUNNER_TEMP/demo.html"
+          grep -q '13.71%' "$RUNNER_TEMP/demo.html"

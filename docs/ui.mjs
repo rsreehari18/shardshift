@@ -1,12 +1,42 @@
-import {experiment} from './engine.mjs';
+// Read Java's owner table. No placement algorithms run in the browser.
+const response = await fetch('./owners.bin');
+const data = new Uint8Array(await response.arrayBuffer());
+if (!response.ok || data.length !== 1800000) {
+  document.getElementById('cards').textContent = 'Snapshot unavailable. Reload to retry.';
+  throw Error('Invalid placement snapshot');
+}
+function experiment(n, change, points) {
+  const offset = (n-3)*12;
+  const after = offset + (change === 'add' ? 12 : 6);
+  return [0,2+[1,8,64,256].indexOf(points),1].map(column => {
+    const start = (offset+column)*10000, end = (after+column)*10000;
+    const route = id => [data[start+id],data[end+id]];
+    const loads = new Map();
+    for (let id=1;id<=n+Number(change==='add');id++) {
+      if (change!=='lose'||id!==2) loads.set(id,0);
+    }
+    const moves = new Uint8Array(10000);
+    let moved=0;
+    for (let id=0;id<moves.length;id++) {
+      const [a,b]=route(id);
+      loads.set(b,loads.get(b)+1);
+      if (a!==b) { moved++; moves[id]=1; }
+    }
+    return {route,loads,moves,moved,peak:Math.max(...loads.values())*loads.size/10000};
+  });
+}
 const get = id => document.getElementById(id);
 const names = ['Modulo', 'Consistent ring', 'Rendezvous'];
 const colors = ['#ffa589','#80efd1','#bbaaff'];
 let results;
 
 function inspect() {
-  const key = get('query').value;
+  const key = get('query').valueAsNumber;
   get('routes').replaceChildren();
+  if (!Number.isInteger(key) || key < 0 || key >= 10000) {
+    get('routes').textContent = 'Choose an order from 0 to 9999.';
+    return;
+  }
   for (const [i, result] of results.entries()) {
     const [from,to] = result.route(key);
     const row = document.createElement('div');
@@ -61,7 +91,7 @@ function render() {
 for (const id of ['size','change','replicas']) get(id).oninput = render;
 get('query').oninput = inspect;
 get('reset').onclick = () => {
-  for (const [id,v] of Object.entries({size:6,change:'add',replicas:64,query:'order/42'})) get(id).value=v;
+  for (const [id,v] of Object.entries({size:6,change:'add',replicas:64,query:42})) get(id).value=v;
   render();
 };
 render();
