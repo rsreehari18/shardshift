@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#2b3c46;--sub:#adc0ca;--mint:#77efc0}
+body{margin:0;background:#0b1218;color:#f3f6f7;font:16px/1.5 system-ui,sans-serif}
+header,main{width:min(1120px,92%);margin:auto}
+header,.legend,.controls,.inspector,.load{display:flex;justify-content:space-between;align-items:center;gap:20px}
+header{padding:21px 0;margin-bottom:42px;border-bottom:1px solid var(--line);font-size:15px}
+header b{font-size:21px;letter-spacing:-1px}header span,em,small{color:var(--mint);font-style:normal}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--mint)}
+small,.legend,footer,output,.load,#routes{font:13px/1.5 monospace}small{letter-spacing:.12em}
+h1{font-size:clamp(34px,4.3vw,58px);letter-spacing:-.058em;line-height:1.08;margin:12px 0}
+p{max-width:725px;color:var(--sub);margin:12px 0 24px}
+.controls,.inspector{padding:20px 24px;border-radius:14px;background:#16242d}
+label{font-size:14px;flex:1;min-width:0}output{float:right;color:var(--mint)}
+input,select,button{display:block;font:inherit;color:inherit;border:1px solid #40535f;background:#0b151d;border-radius:8px;padding:8px 10px;margin-top:6px;width:100%;height:40px;accent-color:var(--mint)}
+input[type=range]{margin-left:0;padding:0}button{cursor:pointer;width:auto;align-self:end;padding-inline:20px}button:hover{border-color:var(--mint)}
+.legend{margin:30px 0 14px;color:var(--sub);flex-wrap:wrap;gap:4px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article{background:#101d26;border:1px solid var(--line);border-radius:14px;padding:22px}
+h2{font-size:21px;letter-spacing:-.04em;margin:0 0 12px}
+strong{font-size:42px;letter-spacing:-.06em;line-height:1.2;color:var(--accent)}
+aside,footer,.load{color:var(--sub);font-size:13px}
+canvas{width:100%;display:block;margin:20px 0 16px}
+.load b{color:white}
+.bars{display:flex;gap:5px;height:60px;align-items:end;margin:12px 0 2px}
+.bars span{flex:1;border-radius:3px 3px 0 0;background:var(--accent);min-width:0}
+.inspector{margin:18px 0}.inspector label{max-width:225px}
+#routes{flex:3;display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap}
+#routes b{display:block;font-size:16px}details,footer{padding:18px 0 28px}summary{cursor:pointer}footer{border-top:1px solid var(--line)}
+@media(max-width:800px){#cards{grid-template-columns:1fr}.controls,.inspector{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}.inspector{grid-template-columns:1fr}.inspector label{max-width:none}#routes{justify-content:start}header{margin-bottom:26px;font-size:13px}header b{font-size:18px}}

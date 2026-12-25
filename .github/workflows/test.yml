@@ -1,0 +1,19 @@
+name: Placement checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test test.mjs
+      - name: Check the rendered demo in Chrome
+        run: |
+          python3 -m http.server 8079 --directory docs --bind 127.0.0.1 &
+          sleep 1
+          google-chrome --headless --no-sandbox --dump-dom http://127.0.0.1:8079 > "$RUNNER_TEMP/demo.html"
+          grep -q 'data-rendered="3"' "$RUNNER_TEMP/demo.html"
