@@ -65,9 +65,17 @@ public class PlacementTest {
         referenceScan();
         var a=Placement.cluster(6,false,64);
         var b=Placement.cluster(7,false,64);
+        var failed=Placement.cluster(6,true,64);
         int[] counts={8637,1371,1388};
-        for (var m : Placement.Strategy.values())
+        int[] remapped={8397,1430,1673};
+        for (var m : Placement.Strategy.values()) {
             check(ShardShift.compare(a,b,m,ShardShift.SAMPLE).moved()==counts[m.ordinal()]);
+            var loss=ShardShift.compare(a,failed,m,ShardShift.SAMPLE);
+            check(loss.moved()==remapped[m.ordinal()]);
+            check(!loss.loads().containsKey(2));
+            var hot=ShardShift.compare(a,b,m,Collections.nCopies(1000,"hot"));
+            check(hot.peak()==7.0);
+        }
         System.out.println("96 topologies, reference scan and published example passed");
     }
 }
